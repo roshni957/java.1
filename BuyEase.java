@@ -329,7 +329,44 @@ public class BuyEase {
         currentUser.loyaltyPoints += (int)(total / 100) * 10;
 
         System.out.println("Final Amount to Pay: " + total);
-        System.out.println("Payment Successful");
+
+System.out.println("\nSelect Payment Method:");
+System.out.println("1. GPay");
+System.out.println("2. UPI");
+System.out.println("3. Card");
+System.out.print("Enter choice: ");
+
+int choice = sc.nextInt();
+sc.nextLine(); // clear buffer
+
+switch (choice) {
+    case 1:
+        System.out.print("Enter GPay number: ");
+        String gpay = sc.nextLine();
+        System.out.println("Processing GPay payment...");
+        break;
+
+    case 2:
+        System.out.print("Enter UPI ID: ");
+        String upi = sc.nextLine();
+        System.out.println("Processing UPI payment...");
+        break;
+
+    case 3:
+        System.out.print("Enter Card Number: ");
+        String card = sc.nextLine();
+        System.out.print("Enter CVV: ");
+        String cvv = sc.nextLine();
+        System.out.println("Processing Card payment...");
+        break;
+
+    default:
+        System.out.println("Invalid payment option!");
+        return;
+}
+
+System.out.println("Payment Successful");
+        
 
         saveOrder(total);
         currentUser.cart.clear();
